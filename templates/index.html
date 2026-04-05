@@ -1,267 +1,782 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bollworm Detection</title>
-    <link rel="stylesheet" href="https://unpkg.com/@21stdev/ui/dist/21stdev-ui.css">
+    <meta name="description" content="AI-powered insect species detection for agricultural pest management">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Cotton Insect Detection | AI-Powered Pest Identification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f6f4ed;
+            --bg-accent: #efe4cf;
+            --surface: #fffdf7;
+            --surface-2: #f8f2e4;
+            --text: #2d2a22;
+            --muted: #706a5a;
+            --primary: #2f855a;
+            --secondary: #c05621;
+            --danger: #b83232;
+            --ring: rgba(47, 133, 90, 0.25);
+        }
+
         body {
-            background: #f6f7fb;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(circle at 10% 10%, #fff9ed 0%, transparent 35%),
+                radial-gradient(circle at 85% 20%, #f0e5c6 0%, transparent 30%),
+                linear-gradient(140deg, var(--bg) 0%, var(--bg-accent) 100%);
+            font-family: 'Space Grotesk', sans-serif;
             min-height: 100vh;
-            margin: 0;
+            color: var(--text);
+            padding: 20px;
         }
+
         .container {
-            max-width: 600px;
-            margin: 56px auto;
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-            padding: 36px 32px 28px 32px;
+            max-width: 1000px;
+            margin: 0 auto;
         }
-        h1 {
+
+        .header {
             text-align: center;
-            color: #222;
-            margin-bottom: 24px;
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            padding: 50px 20px;
+            margin-bottom: 40px;
         }
-        .ui-input label {
-            font-weight: 500;
-            color: #444;
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #1f6f4a, #c05621);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -0.03em;
         }
-        .ui-btn-primary {
-            width: 100%;
-            font-size: 1rem;
-            padding: 10px 0;
-            border-radius: 6px;
-            background: #222;
-            color: #fff;
-            border: none;
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.15rem;
         }
-        #result {
-            margin-top: 0;
-            margin-bottom: 32px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 32px;
+
+        .upload-card {
+            background: var(--surface);
+            border-radius: 28px;
+            padding: 45px;
+            border: 1px solid #eadfca;
+            box-shadow: 0 18px 48px -22px rgba(63, 49, 21, 0.35);
+            margin-bottom: 35px;
         }
-        .result-image {
-            flex: 0 0 260px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .image-preview {
-            max-width: 260px;
-            border-radius: 10px;
-            box-shadow: 0 1px 8px rgba(0,0,0,0.08);
-        }
-        .result-details {
-            flex: 1;
-            min-width: 220px;
-            text-align: left;
-            background: none;
-            box-shadow: none;
-            padding: 0;
-        }
-        .result-details h3 {
-            font-size: 1.3em;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #222;
-            letter-spacing: 0.5px;
-        }
-        .result-details ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .result-details li {
-            margin-bottom: 18px;
-            text-align: left;
-            background: none;
-            border-radius: 0;
-            padding: 0 0 12px 0;
-            box-shadow: none;
-            border-bottom: 1px solid #eee;
-        }
+
         .drop-area {
-            border: 2px dashed #bbb;
-            border-radius: 10px;
-            padding: 32px 18px;
+            border: 2px dashed rgba(47, 133, 90, 0.5);
+            border-radius: 24px;
+            padding: 70px 30px;
             text-align: center;
-            background: #f9f9fb;
-            margin-bottom: 12px;
-            transition: border-color 0.2s;
-        }
-        .drop-area.dragover {
-            border-color: #222;
-            background: #f1f1f7;
-        }
-        .drop-text {
-            color: #888;
-            font-size: 1.1em;
-            margin-bottom: 10px;
-        }
-        .ui-btn-secondary {
-            background: #eee;
-            color: #222;
-            border-radius: 6px;
-            border: none;
-            padding: 8px 18px;
-            font-size: 1em;
+            background: linear-gradient(140deg, #fffdf7, #f6efdf);
+            transition: all 0.4s ease;
             cursor: pointer;
-            margin-bottom: 0;
         }
-        @media (max-width: 600px) {
-            #result {
-                flex-direction: column;
-                gap: 18px;
-                align-items: stretch;
+
+        .drop-area:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 6px var(--ring);
+        }
+
+        .drop-area.dragover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .drop-icon {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .drop-text {
+            color: var(--muted);
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        .drop-text strong {
+            color: var(--secondary);
+        }
+
+        .image-preview-container {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .image-preview-container.visible {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
             }
-            .result-image {
-                max-width: 100%;
-                margin-bottom: 18px;
+
+            to {
+                opacity: 1;
             }
-            .image-preview {
-                max-width: 100%;
+        }
+
+        .preview-img {
+            max-width: 220px;
+            max-height: 160px;
+            border-radius: 16px;
+            border: 3px solid rgba(47, 133, 90, 0.3);
+        }
+
+        .file-name {
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: #f4eddd;
+            color: var(--text);
+            border: 1px solid #deceb3;
+        }
+
+        .btn-secondary:hover {
+            background: #efe3cb;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.15rem;
+            background: linear-gradient(120deg, #2f855a, #387d48);
+            color: #fffdf7;
+            margin-top: 30px;
+            box-shadow: 0 15px 36px -15px rgba(47, 133, 90, 0.5);
+            font-weight: 700;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .loading.visible {
+            display: block;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 4px solid rgba(47, 133, 90, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
             }
-            .result-details {
-                min-width: 0;
-                padding: 0;
+        }
+
+        .loading-text {
+            color: var(--muted);
+            font-size: 1.15rem;
+        }
+
+        #result {
+            display: none;
+        }
+
+        #result.visible {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
             }
-            .result-details h3 {
-                font-size: 1.1em;
-                margin-bottom: 8px;
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
-            .result-details li {
-                font-size: 0.97em;
-                padding-bottom: 8px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .result-grid {
+                grid-template-columns: 1fr;
             }
-            .drop-area {
-                padding: 18px 6px;
-            }
-            .ui-btn-primary, .ui-btn-secondary {
-                font-size: 0.97em;
-                padding: 8px 0;
-            }
+        }
+
+        .result-image {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #eadfca;
+        }
+
+        .result-image img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        .result-details {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid #eadfca;
+        }
+
+        .result-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid rgba(47, 133, 90, 0.25);
+            color: var(--primary);
+            font-family: 'Literata', serif;
+        }
+
+        .model-summary {
+            background: var(--surface-2);
+            border: 1px solid #e6d8ba;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
+        .verification-note {
+            background: #f0f8f2;
+            border: 1px solid #b6d5bf;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            color: #235b3e;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .detection-item {
+            background: var(--surface-2);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .detection-item.pest {
+            border-left-color: var(--danger);
+        }
+
+        .detection-item h4 {
+            color: #1f6f4a;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-family: 'Literata', serif;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .meta-pill {
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            background: #e4f0e9;
+            color: #235b3e;
+        }
+
+        .meta-pill.fallback {
+            background: #ffe8d9;
+            color: #8d3f10;
+        }
+
+        .meta-pill.tentative {
+            background: #fff2cc;
+            color: #8a5a00;
+        }
+
+        .scientific-name {
+            color: #6a5d48;
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .info-section {
+            margin: 15px 0;
+        }
+
+        .info-label {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .label-description {
+            background: #e3f1ea;
+            color: #1f6f4a;
+        }
+
+        .label-suggestion {
+            background: #fff2d8;
+            color: #a76814;
+        }
+
+        .label-habitat {
+            background: #f0e9dd;
+            color: #5a4b34;
+        }
+
+        .label-role {
+            background: #dff0e3;
+            color: #1f6f4a;
+        }
+
+        .info-text {
+            color: #4c473d;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .key-points {
+            margin: 15px 0 15px 5px;
+            list-style: none;
+        }
+
+        .key-points li {
+            color: #5f594d;
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .beneficial-note {
+            background: #e6f5ea;
+            border: 1px solid #b8ddc2;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-top: 20px;
+            color: #1f6f4a;
+            font-weight: 600;
+        }
+
+        .pesticide-section {
+            background: linear-gradient(135deg, #fde5e5, #fff1f1);
+            border: 2px solid #efb5b5;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .pesticide-title {
+            color: #9f2f2f;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .pesticide-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pesticide-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #c44242, #a22f2f);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .pesticide-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(164, 52, 52, 0.35);
+        }
+
+        .message {
+            padding: 25px;
+            border-radius: 18px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .message-warning {
+            background: #fff3d9;
+            border: 1px solid #ebcc83;
+            color: #8f6210;
+        }
+
+        .result-note {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #e6d8ba;
+            background: #faf5ea;
+            color: #6b5a3b;
+            font-size: 0.95rem;
+        }
+
+        .message-error {
+            background: #fde4e4;
+            border: 1px solid #e9b4b4;
+            color: #9f2f2f;
+        }
+
+        .new-detection-btn {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .new-detection-btn.visible {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #7a7261;
+            font-size: 0.9rem;
+        }
+
+        #imageInput {
+            display: none;
         }
     </style>
 </head>
+
 <body>
     <div class="container">
-    <h1>Insect Species Detection</h1>
-        <div id="result"></div>
-        <form id="uploadForm">
-            <div class="drop-area" id="dropArea">
-                <div class="drop-text" id="dropText">Drag & drop an image here<br>or</div>
-                <input type="file" id="image" name="image" accept="image/*" required style="display:none;" />
-                <button type="button" class="ui-btn ui-btn-secondary" id="selectBtn">Select Image</button>
-                <div id="fileName" style="margin-top:10px;color:#666;font-size:0.95em;"></div>
+        <header class="header">
+            <h1>Cotton Insect Detection</h1>
+            <p>Primary YOLO detection with automatic fallback when no insect is found</p>
+        </header>
+
+        <div class="upload-card">
+            <form id="uploadForm">
+                <div class="drop-area" id="dropArea">
+                    <span class="drop-icon">Upload Image</span>
+                    <div class="drop-text">
+                        <strong>Drag & drop</strong> an image here or click to browse
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="selectBtn">Select Image</button>
+                    <input type="file" id="imageInput" name="image" accept="image/*">
+
+                    <div class="image-preview-container" id="previewContainer">
+                        <img src="" alt="Preview" class="preview-img" id="previewImg">
+                        <div class="file-name" id="fileName"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="detectBtn" disabled>Analyze Image</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div class="loading-text">Analyzing image with AI...</div>
             </div>
-            <button class="ui-btn ui-btn-primary" type="submit" style="margin-top:18px;">Detect</button>
-        </form>
+        </div>
+
+        <div id="result"></div>
+
+        <button class="btn btn-primary new-detection-btn" id="newDetectionBtn">Analyze Another Image</button>
+
+        <footer class="footer">
+            <p>Powered by YOLO + EfficientNet decision pipeline</p>
+        </footer>
     </div>
-    <script src="https://unpkg.com/@21stdev/ui/dist/21stdev-ui.js"></script>
+
     <script>
         const form = document.getElementById('uploadForm');
-        const resultDiv = document.getElementById('result');
         const dropArea = document.getElementById('dropArea');
-        const fileInput = document.getElementById('image');
+        const fileInput = document.getElementById('imageInput');
         const selectBtn = document.getElementById('selectBtn');
+        const detectBtn = document.getElementById('detectBtn');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImg = document.getElementById('previewImg');
         const fileName = document.getElementById('fileName');
+        const loading = document.getElementById('loading');
+        const resultDiv = document.getElementById('result');
+        const newDetectionBtn = document.getElementById('newDetectionBtn');
+
         let selectedFile = null;
+        const MAX_FILE_SIZE = 10 * 1024 * 1024;
+        const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp'];
+        const PEST_SPECIES = ['aphids', 'whitefly', 'bollworm', 'stinkbug_mx', 'stinkbug_mc', 'stinkbug_lv', 'stinkbug_hsy', 'stinkbug_ccc', 'stinkbug_zh'];
 
-        // Drag and drop events
-        dropArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropArea.classList.add('dragover');
-        });
-        dropArea.addEventListener('dragleave', (e) => {
-            dropArea.classList.remove('dragover');
-        });
-        dropArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropArea.classList.remove('dragover');
-            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                selectedFile = e.dataTransfer.files[0];
-                fileInput.files = e.dataTransfer.files;
-                fileName.textContent = selectedFile.name;
-            }
-        });
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(e => dropArea.addEventListener(e, ev => { ev.preventDefault(); ev.stopPropagation(); }));
+        ['dragenter', 'dragover'].forEach(e => dropArea.addEventListener(e, () => dropArea.classList.add('dragover')));
+        ['dragleave', 'drop'].forEach(e => dropArea.addEventListener(e, () => dropArea.classList.remove('dragover')));
 
-        // Select button
-        selectBtn.addEventListener('click', () => {
-            fileInput.click();
-        });
-        fileInput.addEventListener('change', () => {
-            if (fileInput.files && fileInput.files[0]) {
-                selectedFile = fileInput.files[0];
-                fileName.textContent = selectedFile.name;
-            }
-        });
+        dropArea.addEventListener('drop', e => { if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+        dropArea.addEventListener('click', e => { if (e.target !== selectBtn) fileInput.click(); });
+        selectBtn.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+        fileInput.addEventListener('change', () => { if (fileInput.files.length) handleFile(fileInput.files[0]); });
 
-        form.addEventListener('submit', async function(e) {
+        function handleFile(file) {
+            if (!ALLOWED_TYPES.includes(file.type)) { showError('Invalid file type.'); return; }
+            if (file.size > MAX_FILE_SIZE) { showError('File too large. Max 10MB.'); return; }
+
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = e => {
+                previewImg.src = e.target.result;
+                fileName.textContent = file.name;
+                previewContainer.classList.add('visible');
+            };
+            reader.readAsDataURL(file);
+
+            detectBtn.disabled = false;
+            resultDiv.classList.remove('visible');
+            resultDiv.innerHTML = '';
+            newDetectionBtn.classList.remove('visible');
+        }
+
+        function showError(msg) {
+            resultDiv.innerHTML = `<div class="message message-error">${msg}</div>`;
+            resultDiv.classList.add('visible');
+        }
+
+        form.addEventListener('submit', async e => {
             e.preventDefault();
-            resultDiv.innerHTML = '<div class="ui-loader">Detecting...</div>';
-            const file = selectedFile || fileInput.files[0];
-            if (!file) return;
+            if (!selectedFile) { showError('Please select an image.'); return; }
+
+            loading.classList.add('visible');
+            detectBtn.disabled = true;
+            resultDiv.classList.remove('visible');
+
             const formData = new FormData();
-            formData.append('image', file);
+            formData.append('image', selectedFile);
+
             try {
-                const response = await fetch('/', {
-                    method: 'POST',
-                    body: formData
-                });
+                const response = await fetch('/', { method: 'POST', body: formData });
                 const data = await response.json();
-                let html = '';
-                let imgHtml = '';
-                let detailsHtml = '';
-                if (data.image) {
-                    imgHtml = `<img src="data:image/jpeg;base64,${data.image}" class="image-preview" alt="Detected Insects" />`;
-                }
-                if (data.count && Object.keys(data.count).length > 0) {
-                    detailsHtml += `<h3>Detection Results</h3><ul>`;
-                    for (const [name, count] of Object.entries(data.count)) {
-                        if (data.details && data.details[name]) {
-                            const d = data.details[name];
-                            detailsHtml += `<li><strong>${d.common_name || name}</strong>: ${count}`;
-                            detailsHtml += `<br><span class='ui-label ui-label-info'>Scientific Name:</span> ${d.scientific_name || ''}`;
-                            detailsHtml += `<br><span class='ui-label ui-label-info'>Description:</span> ${d.description || ''}`;
-                            detailsHtml += `<br><span class='ui-label ui-label-success'>Suggestion:</span> ${d.suggestion || ''}`;
-                            if (d.key_points && d.key_points.length > 0) {
-                                detailsHtml += `<br><span class='ui-label ui-label-info'>Key Points:</span><ul style='margin:6px 0 0 12px;'>`;
-                                for (const kp of d.key_points) {
-                                    detailsHtml += `<li style='font-size:0.97em;color:#444;'>${kp}</li>`;
-                                }
-                                detailsHtml += `</ul>`;
-                            }
-                            if (d.habitat) {
-                                detailsHtml += `<br><span class='ui-label ui-label-info'>Habitat:</span> ${d.habitat}`;
-                            }
-                            if (d.role) {
-                                detailsHtml += `<br><span class='ui-label ui-label-info'>Role:</span> ${d.role}`;
-                            }
-                            detailsHtml += `</li>`;
-                        } else {
-                            detailsHtml += `<li><strong>${name}</strong>: ${count}</li>`;
-                        }
-                    }
-                    detailsHtml += `</ul>`;
-                }
-                if (data.warning) {
-                    detailsHtml += `<div class="ui-card-warning">${data.warning}</div>`;
-                }
-                html = `<div class="result-image">${imgHtml}</div><div class="result-details">${detailsHtml}</div>`;
-                resultDiv.innerHTML = html;
+                loading.classList.remove('visible');
+
+                if (data.error) { showError(data.error); detectBtn.disabled = false; return; }
+                renderResults(data);
             } catch (err) {
-                resultDiv.innerHTML = `<div class="ui-card-error">Error: ${err.message}</div>`;
+                loading.classList.remove('visible');
+                showError('Network error. Please try again.');
+                detectBtn.disabled = false;
             }
+        });
+
+        function renderResults(data) {
+            let html = '';
+            const predictionsBySpecies = {};
+            (data.predictions || []).forEach(p => {
+                if (!predictionsBySpecies[p.species]) predictionsBySpecies[p.species] = [];
+                predictionsBySpecies[p.species].push(p);
+            });
+
+            const confirmedPredictions = (data.predictions || []).filter(p => p.status !== 'tentative');
+            const tentativePredictions = (data.predictions || []).filter(p => p.status === 'tentative');
+
+            if (data.warning && (!data.count || Object.keys(data.count).length === 0) && (!data.tentative_count || Object.keys(data.tentative_count).length === 0)) {
+                html = `<div class="message message-warning">${data.warning}</div>`;
+            } else {
+                html = '<div class="result-grid">';
+
+                if (data.image) {
+                    html += `<div class="result-image"><img src="data:image/jpeg;base64,${data.image}" alt="Result"></div>`;
+                }
+
+                html += '<div class="result-details"><h3>Analysis Results</h3>';
+
+                if (data.model_summary) {
+                    html += `<div class="model-summary">
+                        <strong>Pipeline:</strong> ${data.model_summary.primary_model} -> ${data.model_summary.fallback_model}<br>
+                        <strong>Decision:</strong> ${data.model_summary.decision_path.replaceAll('_', ' ')}
+                    </div>`;
+                }
+
+                if (data.warning) {
+                    html += `<div class="result-note">${data.warning}</div>`;
+                }
+
+                if (data.verification_note) {
+                    html += `<div class="verification-note">${data.verification_note}</div>`;
+                }
+
+                const renderPrediction = (name, info, prediction, isPest, extraClass='') => {
+                    const displayName = prediction.display_name || info.common_name || name.replaceAll('_', ' ');
+                    const confidencePct = typeof prediction.confidence === 'number' ? `${Math.round(prediction.confidence * 100)}% confidence` : 'Confidence unavailable';
+                    const sourceLabel = prediction.source ? prediction.source.toUpperCase() : 'YOLO';
+                    const statusLabel = prediction.status === 'tentative' ? 'TENTATIVE' : null;
+
+                    html += `<div class="detection-item ${isPest ? 'pest' : ''} ${extraClass}">`;
+                    html += `<h4>${displayName}</h4>`;
+                    html += `<div class="meta-row">
+                        <span class="meta-pill ${prediction.is_fallback ? 'fallback' : ''}">${sourceLabel}</span>
+                        <span class="meta-pill">${confidencePct}</span>
+                        <span class="meta-pill">Count: ${prediction.count ?? data.count[name] ?? data.tentative_count?.[name] ?? 1}</span>
+                        ${statusLabel ? '<span class="meta-pill tentative">' + statusLabel + '</span>' : ''}
+                    </div>`;
+
+                    if (info.scientific_name) html += `<span class="scientific-name">${info.scientific_name}</span>`;
+
+                    if (info.description) {
+                        html += `<div class="info-section"><span class="info-label label-description">Description</span><p class="info-text">${info.description}</p></div>`;
+                    }
+
+                    if (info.suggestion) {
+                        html += `<div class="info-section"><span class="info-label label-suggestion">Recommendation</span><p class="info-text">${info.suggestion}</p></div>`;
+                    }
+
+                    if (info.key_points?.length) {
+                        html += '<ul class="key-points">';
+                        info.key_points.forEach(p => html += `<li>${p}</li>`);
+                        html += '</ul>';
+                    }
+
+                    if (info.habitat) {
+                        html += `<div class="info-section"><span class="info-label label-habitat">Habitat</span><p class="info-text">${info.habitat}</p></div>`;
+                    }
+
+                    if (info.role) {
+                        html += `<div class="info-section"><span class="info-label label-role">Role</span><p class="info-text">${info.role}</p></div>`;
+                    }
+
+                    if (info.beneficial_note) {
+                        html += `<div class="beneficial-note">${info.beneficial_note}</div>`;
+                    }
+
+                    // Pesticide links - prominent red buttons
+                    if (info.pesticide_links?.length) {
+                        html += `<div class="pesticide-section">
+                            <div class="pesticide-title">Recommended Pesticides</div>
+                            <div class="pesticide-links">`;
+                        info.pesticide_links.forEach(link => {
+                            try {
+                                const url = new URL(link);
+                                const name = url.hostname.replace('www.', '').split('.')[0].toUpperCase();
+                                html += `<a href="${link}" target="_blank" rel="noopener" class="pesticide-link">Buy from ${name}</a>`;
+                            } catch { }
+                        });
+                        html += '</div></div>';
+                    }
+
+                    html += '</div>';
+                };
+
+                for (const [name] of Object.entries(data.count)) {
+                    const info = data.details?.[name] || {};
+                    const isPest = PEST_SPECIES.includes(name);
+                    const prediction = confirmedPredictions.find(p => p.species === name) || {};
+                    renderPrediction(name, info, prediction, isPest);
+                }
+
+                for (const [name] of Object.entries(data.tentative_count || {})) {
+                    const info = data.tentative_details?.[name] || data.details?.[name] || {};
+                    const isPest = PEST_SPECIES.includes(name);
+                    const prediction = tentativePredictions.find(p => p.species === name) || {};
+                    renderPrediction(name, info, prediction, isPest, 'tentative-item');
+                }
+
+                html += '</div></div>';
+
+                if (data.fallback_evidence?.length) {
+                    html += '<div class="message message-warning" style="margin-top:16px;">Fallback evidence: ';
+                    html += data.fallback_evidence.map(e => `${e.label} (${Math.round(e.confidence * 100)}%)`).join(', ');
+                    html += '</div>';
+                }
+            }
+
+            resultDiv.innerHTML = html;
+            resultDiv.classList.add('visible');
+            newDetectionBtn.classList.add('visible');
+        }
+
+        newDetectionBtn.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            previewContainer.classList.remove('visible');
+            previewImg.src = '';
+            fileName.textContent = '';
+            detectBtn.disabled = true;
+            resultDiv.classList.remove('visible');
+            resultDiv.innerHTML = '';
+            newDetectionBtn.classList.remove('visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
 </body>
+
 </html>

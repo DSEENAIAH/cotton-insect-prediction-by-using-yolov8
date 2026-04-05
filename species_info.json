@@ -10,7 +10,8 @@
       "Adults are attracted to light and are harmless to plants."
     ],
     "habitat": "Found in gardens, fields, and forests.",
-    "role": "Biological pest control agent."
+    "role": "Biological pest control agent.",
+    "beneficial_note": "DO NOT USE PESTICIDES - This is a beneficial insect that helps control pests naturally!"
   },
   "ladybug_dy": {
     "common_name": "Seven-spotted Ladybug",
@@ -23,7 +24,8 @@
       "Can consume up to 5,000 aphids in a lifetime."
     ],
     "habitat": "Meadows, gardens, and crop fields.",
-    "role": "Natural enemy of crop pests."
+    "role": "Natural enemy of crop pests.",
+    "beneficial_note": "DO NOT USE PESTICIDES - This is a beneficial insect that helps control pests naturally!"
   },
   "ladybug_lbq": {
     "common_name": "Asian Lady Beetle",
@@ -36,7 +38,8 @@
       "Effective against aphids and scale insects."
     ],
     "habitat": "Fields, gardens, and urban areas.",
-    "role": "Beneficial predator."
+    "role": "Beneficial predator.",
+    "beneficial_note": "DO NOT USE PESTICIDES - This is a beneficial insect!"
   },
   "ladybug_hb": {
     "common_name": "Yellow Ladybug",
@@ -46,49 +49,61 @@
     "key_points": [
       "Yellow color with black spots.",
       "Feeds on aphids and small insects.",
-      "Active during spring and summer."
+      "Important for natural pest management."
     ],
     "habitat": "Crop fields and gardens.",
-    "role": "Pest control agent."
+    "role": "Natural predator of pests.",
+    "beneficial_note": "DO NOT USE PESTICIDES - This is a beneficial insect!"
   },
   "stinkbug_mx": {
-    "common_name": "Southern Green Stink Bug",
-    "scientific_name": "Nezara viridula",
-    "description": "Stinkbug (MX) can be a pest in vegetable crops.",
-    "suggestion": "Monitor stinkbug populations and use targeted control if needed.",
+    "common_name": "Shield Bug",
+    "scientific_name": "Pentatomidae",
+    "description": "Stinkbug (MX) releases a foul odor when disturbed.",
+    "suggestion": "Use targeted insecticides to manage stinkbug populations.",
     "key_points": [
-      "Green color, shield-shaped body.",
-      "Feeds on plant sap, causing damage.",
-      "Can transmit plant diseases."
-    ],
-    "habitat": "Vegetable fields and gardens.",
-    "role": "Crop pest."
-  },
-  "stinkbug_mc": {
-    "common_name": "Brown Stink Bug",
-    "scientific_name": "Euschistus servus",
-    "description": "Stinkbug (MC) feeds on plant juices and can damage crops.",
-    "suggestion": "Use pheromone traps for stinkbug management.",
-    "key_points": [
-      "Brown color, shield-shaped body.",
-      "Damages fruits and vegetables.",
-      "Releases foul odor when disturbed."
-    ],
-    "habitat": "Fields and orchards.",
-    "role": "Crop pest."
-  },
-  "stinkbug_lv": {
-    "common_name": "Plautia Stink Bug",
-    "scientific_name": "Plautia crossota",
-    "description": "Stinkbug (LV) is a minor pest in some regions.",
-    "suggestion": "Regular scouting helps early detection.",
-    "key_points": [
-      "Greenish color, small size.",
-      "Feeds on plant sap.",
-      "Rarely causes major damage."
+      "Shield-shaped body.",
+      "Can damage fruits and vegetables.",
+      "Releases defensive odor."
     ],
     "habitat": "Crop fields and gardens.",
-    "role": "Minor pest."
+    "role": "Crop pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/profex-super-insecticide",
+      "https://www.agriplexindia.com/products/curacron-insecticide"
+    ]
+  },
+  "stinkbug_mc": {
+    "common_name": "Rice Stink Bug",
+    "scientific_name": "Oebalus pugnax",
+    "description": "Stinkbug (MC) is a pest of rice and grain crops.",
+    "suggestion": "Monitor rice fields during grain development.",
+    "key_points": [
+      "Attacks developing rice grains.",
+      "Can reduce grain quality and yield.",
+      "Active during warm seasons."
+    ],
+    "habitat": "Rice paddies and grain fields.",
+    "role": "Rice pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/polytrin-insecticide",
+      "https://www.agriplexindia.com/products/mbf-kem-insecticide"
+    ]
+  },
+  "stinkbug_lv": {
+    "common_name": "Leaf-footed Bug",
+    "scientific_name": "Leptoglossus",
+    "description": "Stinkbug (LV) is known for its leaf-shaped hind legs.",
+    "suggestion": "Hand-pick stinkbugs or use traps for control.",
+    "key_points": [
+      "Distinctive leaf-shaped leg expansions.",
+      "Feeds on fruits and seeds.",
+      "Can transmit plant diseases."
+    ],
+    "habitat": "Crop fields and gardens.",
+    "role": "Minor pest.",
+    "pesticide_links": [
+      "https://www.agriplexindia.com/products/curacron-insecticide"
+    ]
   },
   "stinkbug_hsy": {
     "common_name": "Brown Marmorated Stink Bug",
@@ -101,7 +116,12 @@
       "Highly invasive and difficult to control."
     ],
     "habitat": "Wide range of habitats including homes.",
-    "role": "Major invasive pest."
+    "role": "Major invasive pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/profex-super-insecticide",
+      "https://www.bighaat.com/products/tricel-power-insecticide",
+      "https://www.agriplexindia.com/products/curacron-insecticide"
+    ]
   },
   "stinkbug_ccc": {
     "common_name": "Green Stink Bug",
@@ -114,7 +134,11 @@
       "Can cause deformities in fruit."
     ],
     "habitat": "Fields and gardens.",
-    "role": "Crop pest."
+    "role": "Crop pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/polytrin-insecticide",
+      "https://www.agriplexindia.com/products/mbf-kem-insecticide"
+    ]
   },
   "stinkbug_zh": {
     "common_name": "Blue Stink Bug",
@@ -140,7 +164,8 @@
       "Harmless to humans."
     ],
     "habitat": "Gardens, fields, and forests.",
-    "role": "Pollinator and pest control agent."
+    "role": "Pollinator and pest control agent.",
+    "beneficial_note": "DO NOT USE PESTICIDES - This is a beneficial insect!"
   },
   "bee": {
     "common_name": "Honey Bee",
@@ -153,12 +178,45 @@
       "Vital for crop pollination."
     ],
     "habitat": "Hives, gardens, and fields.",
-    "role": "Pollinator."
+    "role": "Pollinator.",
+    "beneficial_note": "CRITICAL: DO NOT USE PESTICIDES - Bees are essential pollinators! Protect them at all costs."
+  },
+  "aphids": {
+    "common_name": "Aphids",
+    "scientific_name": "Aphidoidea",
+    "description": "Aphids are soft-bodied sap-sucking pests that can weaken cotton plants.",
+    "suggestion": "Use integrated pest management and monitor new leaf growth regularly.",
+    "key_points": [
+      "They cluster on tender shoots and leaf undersides.",
+      "They can spread plant viruses.",
+      "Natural predators like ladybugs help control them."
+    ],
+    "habitat": "Found on young leaves, shoots, and undersides of foliage.",
+    "role": "Cotton sap-sucking pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/profex-super-insecticide"
+    ]
+  },
+  "whitefly": {
+    "common_name": "Whitefly",
+    "scientific_name": "Aleyrodidae",
+    "description": "Whiteflies are small sap-feeding insects that can reduce cotton vigor and cause honeydew buildup.",
+    "suggestion": "Use yellow sticky traps and remove heavily infested leaves early.",
+    "key_points": [
+      "Adults fly up when plants are disturbed.",
+      "They can cause leaf yellowing and sooty mold.",
+      "They reproduce quickly in warm weather."
+    ],
+    "habitat": "Commonly found on leaf undersides in warm, sheltered crop areas.",
+    "role": "Cotton sap-feeding pest.",
+    "pesticide_links": [
+      "https://www.agriplexindia.com/products/curacron-insecticide"
+    ]
   },
   "bollworm": {
     "common_name": "Cotton Bollworm",
     "scientific_name": "Helicoverpa armigera",
-    "description": "Bollworm is a major pest of cotton and other crops.",
+    "description": "Bollworm is a major pest of cotton and other crops causing significant yield loss.",
     "suggestion": "Use integrated pest management (IPM) strategies for bollworm control.",
     "key_points": [
       "Larvae feed on cotton bolls and other crops.",
@@ -166,6 +224,12 @@
       "Resistant to many insecticides."
     ],
     "habitat": "Cotton fields and other crop areas.",
-    "role": "Major crop pest."
+    "role": "Major crop pest.",
+    "pesticide_links": [
+      "https://www.bighaat.com/products/profex-super-insecticide",
+      "https://www.bighaat.com/products/polytrin-insecticide",
+      "https://www.agriplexindia.com/products/curacron-insecticide",
+      "https://www.agriplexindia.com/products/mbf-kem-insecticide"
+    ]
   }
 }
